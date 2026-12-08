@@ -7,6 +7,7 @@ const activity = document.querySelector('#activity');
 const hero = document.querySelector('.hero-canvas');
 const progress = document.querySelector('#progress');
 const navLinks = [...document.querySelectorAll('nav a')];
+const work = document.querySelector('#work');
 const targets = [...document.querySelectorAll('[data-build]')];
 const waiting = new Set();
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -281,6 +282,21 @@ document.querySelector('#replay').addEventListener('click',()=>{
   motion=true; rememberMotion(); buildAgain(true);
 });
 motionPreference.addEventListener('change',()=>{motion=!motionPreference.matches;buildAgain(false);});
+const portfolioUrl = location.pathname + location.search;
+for (const link of document.querySelectorAll('a[href="#work"]')) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash) history.pushState(history.state, '', portfolioUrl);
+    work.focus({preventScroll: true});
+    work.scrollIntoView();
+  });
+}
+window.addEventListener('pageshow', () => {
+  if (location.hash !== '#work') return;
+  history.replaceState(history.state, '', portfolioUrl);
+  work.scrollIntoView({behavior: 'instant'});
+}, {once: true});
 document.addEventListener('focusin',event=>{
   const el=event.target.closest('[data-build]');
   if (!el || el.dataset.state==='built') return;
