@@ -106,12 +106,13 @@ function startTask(worker, el, b, now) {
   el.dataset.state = 'building';
   el.style.clipPath = 'inset(0 100% 100% 0)';
   const kind = el.dataset.build;
+  const drawDuration = {image: 1350, stretch: 660};
   const lines = kind === 'type' ? textLines(el, b.rect) : [];
   const length = lines.reduce((sum, line) => sum + line.right - line.x, 0);
   const distance = Math.hypot(worker.x - b.left, worker.y - b.top);
   worker.task = {el, kind, lines, length, start: now, fromX: worker.x, fromY: worker.y,
     travel: clamp(240 + distance * .25, 300, 610),
-    draw: kind === 'image' || kind === 'stretch' ? 660 : 360,
+    draw: drawDuration[kind] ?? 360,
     fill: kind === 'type' ? clamp(430 + length * .65, 530, 1450) : 440};
   worker.pen.dataset.active = 'true';
   worker.pen.style.opacity = '1';

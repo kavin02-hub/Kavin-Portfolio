@@ -1,5 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><meta name="description" content="Electronic system engineering projects and student leadership by Kavinnesh R Chandraguptha, Universiti Teknologi Malaysia."><title>Kavinnesh R Chandraguptha | Electronic Systems</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><link rel="preload" href="assets/barlow-condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="assembly.css"><script>
+const navigation = performance.getEntriesByType('navigation')[0];
+const isReload = navigation ? navigation.type === 'reload' : performance.navigation?.type === 1;
+if (isReload) {
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  window.addEventListener('pageshow', () => window.scrollTo({top: 0, behavior: 'instant'}), {once: true});
+}
 try {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('krc-motion') !== 'off') {
     document.documentElement.classList.add('assembling');
